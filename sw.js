@@ -4,7 +4,7 @@
 // IMPORTANTE: a ogni modifica dei file dell'app aumentare VERSIONE,
 // altrimenti i telefoni continuano a usare la copia vecchia.
 
-const VERSIONE = 'conti-v1';
+const VERSIONE = 'cassa-v2';
 
 const FILE = [
   './',

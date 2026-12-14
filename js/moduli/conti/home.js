@@ -73,7 +73,7 @@ function testata(d) {
     <header class="testata">
       <div>
         <div class="sopra">${sopra || ' '}</div>
-        <h1>Conti allevamento</h1>
+        <h1>Cassa allevamento</h1>
         <div class="sotto">${d ? nomeMese(d.mese) : ''}</div>
       </div>
       <button class="btn-icona" data-azione="impostazioni" aria-label="Impostazioni">${icona('impostazioni')}</button>

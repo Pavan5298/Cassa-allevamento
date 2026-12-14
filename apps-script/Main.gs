@@ -53,7 +53,7 @@ function doPost(e) {
 
 /** Aprendo l'indirizzo nel browser si vede solo che l'API è attiva: nessun dato senza token. */
 function doGet() {
-  return ContentService.createTextOutput(JSON.stringify({ ok: true, messaggio: 'API Gestionale allevamento attiva' }))
+  return ContentService.createTextOutput(JSON.stringify({ ok: true, messaggio: 'API Cassa allevamento attiva' }))
     .setMimeType(ContentService.MimeType.JSON);
 }
 

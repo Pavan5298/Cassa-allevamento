@@ -1,4 +1,4 @@
-# Gestionale allevamento — Modulo Conti
+# Cassa allevamento
 
 App per iPhone (PWA) che registra entrate e uscite dell'allevamento e mostra cassa, margine e salvadanai.
 
@@ -16,13 +16,13 @@ Stato: **Fase 1** — Home, Nuovo movimento, Impostazioni, installazione su iPho
 ### 1. Crea il Google Sheet
 
 1. Accedi a Google **con l'account dell'allevamento** e apri [sheets.new](https://sheets.new).
-2. Rinomina il file, ad esempio `Conti allevamento`.
+2. Rinomina il file, ad esempio `Cassa allevamento`.
 3. Non serve creare fogli o colonne: lo script li crea da solo al punto 4.
 
 ### 2. Incolla lo script
 
 1. Nel foglio: menu **Estensioni → Apps Script**. Si apre l'editor in una nuova scheda.
-2. Rinomina il progetto (in alto a sinistra), ad esempio `API Conti allevamento`.
+2. Rinomina il progetto (in alto a sinistra), ad esempio `API Cassa allevamento`.
 3. Nel file `Codice.gs` che trovi già, cancella tutto e incolla il contenuto di [`apps-script/Main.gs`](apps-script/Main.gs). Poi rinomina il file in `Main` (tre puntini accanto al nome → Rinomina).
 4. Con il **+** accanto a "File" → **Script**, crea altri quattro file e incolla in ciascuno il contenuto corrispondente:
    - `Util` ← [`apps-script/Util.gs`](apps-script/Util.gs)
@@ -52,7 +52,7 @@ Il token è una stringa segreta lunga che l'app manda a ogni richiesta. Senza to
 
 1. Nell'editor apri il file `Setup`, scegli la funzione **`setup`** nel menu a tendina in alto e premi **Esegui**.
 2. Google chiede le autorizzazioni: **Rivedi autorizzazioni** → scegli l'account dell'allevamento.
-3. Compare "Google non ha verificato questa app": è normale, l'app è tua. Premi **Avanzate → Vai a API Conti allevamento (non sicura)** → **Consenti**.
+3. Compare "Google non ha verificato questa app": è normale, l'app è tua. Premi **Avanzate → Vai a API Cassa allevamento (non sicura)** → **Consenti**.
 4. Nel registro in basso deve comparire `Struttura pronta. Token impostato: sì`.
 5. Torna sul foglio: ora ci sono i fogli **Movimenti, Categorie, Cicli, Fondi, Impostazioni, Utenti**, già compilati con i dati di partenza.
 
@@ -148,4 +148,4 @@ apps-script/                       script Google: Main (ingresso + token), Setup
 
 **Utenti e ruoli.** Oggi c'è un solo utente: il token principale (proprietà `TOKEN`) ha ruolo `admin`. Il foglio **Utenti** (Nome | Ruolo | Token) è predisposto per un dipendente con ruolo `dipendente`, che vedrà solo il calendario quando esisterà.
 
-**Dopo ogni modifica ai file dell'app** aumenta `VERSIONE` in `sw.js` (es. `conti-v2`), altrimenti l'iPhone continua a usare la copia salvata. L'app aggiornata si vede alla seconda apertura.
+**Dopo ogni modifica ai file dell'app** aumenta `VERSIONE` in `sw.js` (es. `cassa-v3`), altrimenti l'iPhone continua a usare la copia salvata. L'app aggiornata si vede alla seconda apertura.

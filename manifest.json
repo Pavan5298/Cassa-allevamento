@@ -1,7 +1,7 @@
 {
-  "name": "Conti allevamento",
-  "short_name": "Conti",
-  "description": "Gestionale allevamento — modulo Conti",
+  "name": "Cassa allevamento",
+  "short_name": "Cassa",
+  "description": "Cassa, margine e salvadanai dell'allevamento",
   "lang": "it",
   "start_url": "./",
   "scope": "./",
