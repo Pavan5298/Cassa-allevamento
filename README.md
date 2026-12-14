@@ -30,6 +30,7 @@ Stato: **Fase 1** — Home, Nuovo movimento, Impostazioni, installazione su iPho
    - `Setup` ← [`apps-script/Setup.gs`](apps-script/Setup.gs)
    - `Conti` ← [`apps-script/Conti.gs`](apps-script/Conti.gs)
    - `Impostazioni` ← [`apps-script/Impostazioni.gs`](apps-script/Impostazioni.gs)
+   - `Diagnosi` ← [`apps-script/Diagnosi.gs`](apps-script/Diagnosi.gs) (serve solo in caso di problemi col token)
 5. Icona **ingranaggio** (Impostazioni progetto) a sinistra:
    - spunta **"Mostra il file manifest appsscript.json nell'editor"**;
    - **Fuso orario:** `(GMT+01:00) Roma`.
@@ -46,6 +47,8 @@ Il token è una stringa segreta lunga che l'app manda a ogni richiesta. Senza to
    - Valore: la tua stringa
 3. **Salva proprietà script**.
 4. Salva il token anche in un posto sicuro (Note protette, Portachiavi): ti servirà sull'iPhone.
+
+> Se l'app risponde **"Token non valido"**: nell'editor esegui la funzione `diagnosiToken` (file `Diagnosi`) e leggi il registro in basso. Dice se il TOKEN c'è, quanti caratteri ha, se contiene spazi o caratteri speciali, e ricorda di controllare che l'URL nell'app sia quello di questo progetto.
 
 > Se un giorno il token finisce in mani sbagliate, cambialo qui: da quel momento il vecchio non funziona più. Poi reinseriscilo nell'app.
 
@@ -182,7 +185,7 @@ js/app.js                          avvio: registra i moduli
 js/core/                           parti comuni: api, router, cache, formato, ui, icone
 js/moduli/conti/                   Home, Nuovo movimento (fase 2: Movimenti, Grafici; fase 3: Ciclo, import CSV)
 js/moduli/impostazioni/            Impostazioni
-apps-script/                       script Google: Main (ingresso + token), Setup (fogli), Util, Conti, Impostazioni
+apps-script/                       script Google: Main (ingresso + token), Setup (fogli), Util, Conti, Impostazioni, Diagnosi
 ```
 
 **Aggiungere un modulo** (es. calendario lavori):

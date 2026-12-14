@@ -62,9 +62,15 @@ function doGet() {
  * con nome TOKEN. In futuro altri utenti potranno avere un token nel foglio Utenti.
  */
 function autentica_(token) {
+  token = String(token || '').trim();
   if (!token) errore_('Token mancante', 'AUTH');
-  var principale = PropertiesService.getScriptProperties().getProperty('TOKEN');
-  if (principale && token === principale) {
+  // trim: uno spazio o un a capo copiato per sbaglio nelle Proprietà script non deve bloccare l'accesso
+  var principale = String(PropertiesService.getScriptProperties().getProperty('TOKEN') || '').trim();
+  if (!principale) {
+    errore_('Questo script non ha la proprietà TOKEN. Controlla che l\'URL nell\'app sia quello del progetto ' +
+      'in cui hai impostato il token (Esegui il deployment → Gestisci deployment).', 'AUTH');
+  }
+  if (token === principale) {
     var titolare = leggiTabella_('Utenti').filter(function (u) { return !u.token; })[0];
     return { nome: titolare ? titolare.nome : 'Titolare', ruolo: 'admin' };
   }
