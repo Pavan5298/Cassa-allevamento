@@ -4,14 +4,14 @@ App per iPhone (PWA) che registra entrate e uscite dell'allevamento e mostra cas
 
 - **Dati:** un Google Sheet sul Drive dell'allevamento. È l'archivio: se l'app si rompe, i dati restano lì.
 - **Collegamento:** uno script Google (Apps Script) collegato allo sheet, che fa da "API".
-- **App:** questa cartella, pubblicata gratis su GitHub Pages e installata sull'iPhone.
+- **App:** questa cartella, pubblicata gratis su GitHub Pages all'indirizzo **https://cassa.pavanallevamenti.com** e installata sull'iPhone.
 - **Costo:** 0 €.
 
 Stato: **Fase 1** — Home, Nuovo movimento, Impostazioni, installazione su iPhone.
 
 ---
 
-## Installazione (una volta sola, circa 20 minuti)
+## Installazione (una volta sola, circa 30 minuti più l'attesa del DNS)
 
 ### 1. Crea il Google Sheet
 
@@ -22,6 +22,7 @@ Stato: **Fase 1** — Home, Nuovo movimento, Impostazioni, installazione su iPho
 ### 2. Incolla lo script
 
 1. Nel foglio: menu **Estensioni → Apps Script**. Si apre l'editor in una nuova scheda.
+   > Se compare **"Impossibile aprire il file in questo momento"**, il browser ha più account Google aperti e sta usando quello sbagliato. Apri una finestra **in incognito**, entra solo con l'account dell'allevamento e riprova. Per una soluzione definitiva: esci da tutti gli account e rientra **per primo** con quello dell'allevamento.
 2. Rinomina il progetto (in alto a sinistra), ad esempio `API Cassa allevamento`.
 3. Nel file `Codice.gs` che trovi già, cancella tutto e incolla il contenuto di [`apps-script/Main.gs`](apps-script/Main.gs). Poi rinomina il file in `Main` (tre puntini accanto al nome → Rinomina).
 4. Con il **+** accanto a "File" → **Script**, crea altri quattro file e incolla in ciascuno il contenuto corrispondente:
@@ -72,19 +73,62 @@ Il token è una stringa segreta lunga che l'app manda a ogni richiesta. Senza to
 
 ### 6. Pubblica l'app su GitHub Pages
 
-1. Su GitHub apri il repository `cassa-allevamento` → **Settings → Pages**.
+1. Su GitHub apri il repository `Cassa-allevamento` → **Settings → Pages**.
 2. In **Build and deployment**: Source **Deploy from a branch**, Branch **main**, cartella **/ (root)** → **Save**.
-3. Dopo uno o due minuti l'app è su **https://pavan5298.github.io/cassa-allevamento/**.
+3. Dopo uno o due minuti l'app risponde su `https://pavan5298.github.io/Cassa-allevamento/`. Aprila una volta per controllare che funzioni, ma **non installarla ancora sull'iPhone**: dal punto 7 l'indirizzo definitivo sarà `https://cassa.pavanallevamenti.com`.
 
 Il repository può restare pubblico: nel codice non ci sono né l'URL dello script né il token.
 
-### 7. Installa l'app sull'iPhone
+### 7. Collega il dominio cassa.pavanallevamenti.com (Cloudflare)
 
-1. Apri **Safari** (non Chrome) e vai su `https://pavan5298.github.io/cassa-allevamento/`.
-2. Tocca **Condividi** (quadrato con freccia) → **Aggiungi alla schermata Home** → **Aggiungi**.
+Segui l'ordine indicato. Se colleghi il dominio su GitHub (punto 7.3) prima di creare il record su Cloudflare (punto 7.1), l'app resta irraggiungibile finché il DNS non è pronto.
+
+**7.1 Record DNS su Cloudflare**
+
+1. Vai su [dash.cloudflare.com](https://dash.cloudflare.com) e apri il dominio **pavanallevamenti.com**.
+2. Menu a sinistra **DNS → Records** → **Add record**.
+3. Compila:
+   - Type: **CNAME**
+   - Name: `cassa`
+   - Target: `pavan5298.github.io` (senza `https://` e senza il nome del repository)
+   - Proxy status: **DNS only**. Clicca sulla nuvola arancione finché diventa **grigia**. Se resta arancione, GitHub non riesce a creare il certificato HTTPS.
+   - TTL: Auto
+4. **Save**.
+
+**7.2 Verifica del dominio su GitHub** (consigliata: impedisce ad altri account GitHub di usare i tuoi sottodomini)
+
+1. Su GitHub: foto profilo in alto a destra → **Settings** → nel menu a sinistra **Pages** (sezione "Code, planning, and automation").
+2. **Add a domain** → scrivi `pavanallevamenti.com` → **Add domain**.
+3. GitHub mostra un record **TXT** con un nome del tipo `_github-pages-challenge-pavan5298` e un valore (una stringa di lettere e numeri). Lascia la pagina aperta.
+4. Su Cloudflare: **DNS → Records → Add record**:
+   - Type: **TXT**
+   - Name: incolla il nome mostrato da GitHub **senza** `.pavanallevamenti.com` finale (Cloudflare lo aggiunge da solo)
+   - Content: incolla il valore
+   - **Save**
+5. Torna su GitHub e premi **Verify**. Se non passa subito, riprova dopo 10–15 minuti.
+
+**7.3 Dominio sul repository**
+
+1. Repository `Cassa-allevamento` → **Settings → Pages** → **Custom domain**.
+2. Scrivi `cassa.pavanallevamenti.com` → **Save**. GitHub aggiunge da solo un file `CNAME` al repository: è normale, non cancellarlo.
+3. Attendi che compaia **"DNS check successful"** (di solito pochi minuti, al massimo qualche ora).
+4. Spunta **Enforce HTTPS**. Se la casella è grigia, il certificato non è ancora pronto: riprova più tardi (può volerci fino a un giorno).
+5. Prova: `https://cassa.pavanallevamenti.com` deve aprire l'app con il lucchetto. Il vecchio indirizzo `github.io` ora porta automaticamente qui.
+
+**Se qualcosa non va**
+- *"DNS check unsuccessful"* o *"improperly configured"*: controlla che il CNAME punti a `pavan5298.github.io` e che la nuvola sia **grigia**.
+- *Enforce HTTPS non si attiva dopo 24 ore*: su Cloudflare, in **DNS → Records**, cerca eventuali record di tipo **CAA**. Se ce ne sono, aggiungine uno con tag "Only allow specific hostnames" e valore `letsencrypt.org`. In alternativa, su GitHub togli il dominio, salva, rimettilo e salva.
+- Le impostazioni **SSL/TLS** di Cloudflare non contano: con la nuvola grigia Cloudflare fa solo da DNS.
+
+### 8. Installa l'app sull'iPhone
+
+1. Apri **Safari** (non Chrome) e vai su `https://cassa.pavanallevamenti.com`.
+2. Tocca **Condividi** (quadrato con freccia) → **Aggiungi alla schermata Home** → **Aggiungi**. Sotto l'icona comparirà "Cassa".
 3. **Apri l'app dall'icona sulla Home**, non da Safari. Su iPhone l'app installata ha una memoria separata da Safari, quindi indirizzo e token vanno inseriti qui.
 4. Al primo avvio si apre **Impostazioni → Collegamento**: incolla l'URL del punto 5 e il token del punto 3 → **Salva e prova collegamento**. Deve comparire "Collegato come Titolare".
 5. Controlla i parametri (saldo iniziale, fondi, categorie) e torna in Home.
+
+Se avevi già installato l'app dall'indirizzo `github.io`, eliminala dalla Home e reinstallala dal nuovo indirizzo: per l'iPhone è un'app diversa, quindi URL e token vanno reinseriti.
 
 Fatto. Per passare URL e token sull'iPhone senza riscriverli, puoi mandarteli in una nota condivisa e poi cancellarla.
 
