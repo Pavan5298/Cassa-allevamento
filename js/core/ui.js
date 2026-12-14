@@ -43,7 +43,8 @@ export function toast(testo, tipo = 'ok') {
   el.className = 'toast' + (tipo === 'errore' ? ' errore' : '');
   el.hidden = false;
   clearTimeout(timerToast);
-  timerToast = setTimeout(() => { el.hidden = true; }, tipo === 'errore' ? 4500 : 2500);
+  timerToast = setTimeout(() => { el.hidden = true; }, tipo === 'errore' ? 3500 : 1800);
+  el.onclick = () => { clearTimeout(timerToast); el.hidden = true; }; // un tocco lo chiude subito
 }
 
 /** Leggera vibrazione dove supportata (su iPhone non fa nulla, ma non dà errore). */
