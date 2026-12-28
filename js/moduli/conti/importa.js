@@ -155,6 +155,7 @@ export async function mostra(el) {
         })),
       }, { timeout: 60000 });
       cache.scrivi('riepilogo', r.riepilogo);
+      ['movimenti', 'grafici', 'ciclo'].forEach(cache.elimina);
       toast(`${r.importati} movimenti importati${r.saltati ? `, ${r.saltati} già presenti` : ''}`);
       chiudi('/home');
     } catch (e) {

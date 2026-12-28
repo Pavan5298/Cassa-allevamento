@@ -18,9 +18,9 @@ const MESI_INIZIALI = ['G', 'F', 'M', 'A', 'M', 'G', 'L', 'A', 'S', 'O', 'N', 'D
 /** Numeri tondi per l'asse: 0, 2.000, 4.000… */
 function tacche(max) {
   if (!(max > 0)) return { passo: 1000, top: 1000 };
-  const grezzo = max / 4;
-  const pot = Math.pow(10, Math.floor(Math.log10(grezzo)));
-  const passo = [1, 2, 2.5, 5, 10].map((k) => k * pot).find((p) => p >= grezzo);
+  const quarto = max / 4;
+  const pot = Math.pow(10, Math.floor(Math.log10(quarto)));
+  const passo = [1, 2, 2.5, 5, 10].map((k) => k * pot).find((p) => p >= quarto);
   return { passo, top: Math.ceil(max / passo) * passo };
 }
 const compatto = (n) => (n >= 1000 ? `${String(n / 1000).replace('.', ',')}k` : String(n));
@@ -183,7 +183,7 @@ export async function mostra(el) {
             <span class="voce">Finora: reale ${euro(mg.realeFinora.margine)} contro ${euro(mg.previstoFinora.margine)} previsti</span>
             <span class="num ${scarto >= 0 ? 'entrata' : 'uscita'}"><b>${euro(scarto, { segno: true })}</b></span>
           </div>` : ''}
-        <p class="aiuto">La proiezione usa il reale per i mesi chiusi e il previsto per il mese in corso e quelli futuri. Contano solo i movimenti Ordinaria.</p>
+        <p class="aiuto">La proiezione usa il reale per i mesi chiusi, per il mese in corso il maggiore tra reale e previsto (per categoria), il previsto per i mesi futuri. Contano solo i movimenti Ordinaria.</p>
       </section>
 
       <section class="card" aria-label="Entrate e uscite per mese">

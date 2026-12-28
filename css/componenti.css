@@ -343,3 +343,34 @@ a.chip { text-decoration: none; color: inherit; }
 .barre-cat .intestazione { display: flex; justify-content: space-between; gap: 8px; font-size: 14px; margin-bottom: 4px; }
 .barre-cat .traccia { height: 8px; }
 .barre-cat .traccia span { display: block; height: 100%; background: var(--arancio-barra); border-radius: 0 4px 4px 0; }
+
+/* ---------- Ciclo ---------- */
+.avanzamento-testa { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
+.avanzamento { position: relative; height: 10px; background: var(--sfondo); border-radius: 5px; overflow: hidden; }
+.avanzamento span { display: block; height: 100%; background: var(--verde); border-radius: 5px; }
+.avanzamento i { position: absolute; top: 0; bottom: 0; width: 2px; background: var(--card); }
+.avanzamento-date { display: flex; justify-content: space-between; gap: 8px; margin-top: 6px; }
+.tabella-capo { width: 100%; border-collapse: collapse; font-size: 14px; }
+.tabella-capo th { font-size: 12px; font-weight: 600; color: var(--testo-2); text-align: right; padding: 0 0 6px; }
+.tabella-capo td { text-align: right; padding: 7px 0; border-top: 1px solid var(--bordo); }
+.tabella-capo td:first-child { text-align: left; }
+.tabella-capo tr.totale td { font-weight: 600; }
+.riquadri.interni { margin: 0 0 12px; }
+.riquadri.interni .riquadro { background: var(--sfondo); box-shadow: none; }
+.riquadri.interni .valore { font-size: 16px; }
+.legenda i.linea-trat { width: 14px; height: 0; border-radius: 0; border-top: 2px dashed; background: none; }
+.lista-cat-ciclo { list-style: none; margin: 0; padding: 0; }
+.cat-ciclo { padding: 10px 0; }
+.cat-ciclo + .cat-ciclo { border-top: 1px solid var(--bordo); }
+.cat-ciclo .intestazione { display: flex; justify-content: space-between; gap: 8px; font-size: 14px; margin-bottom: 6px; }
+.cat-ciclo .nome { font-weight: 600; }
+.traccia-budget { position: relative; height: 8px; background: var(--sfondo); border-radius: 4px; }
+.traccia-budget .pieno { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 4px; }
+.traccia-budget.uscita .pieno { background: var(--arancio-barra); }
+.traccia-budget.entrata .pieno { background: var(--verde); }
+.traccia-budget .oltre { position: absolute; top: 0; bottom: 0; margin-left: 2px; border-radius: 0 4px 4px 0; background: repeating-linear-gradient(135deg, var(--arancio) 0 3px, var(--arancio-chiaro) 3px 6px); }
+.traccia-budget.entrata .oltre { background: repeating-linear-gradient(135deg, var(--verde) 0 3px, var(--verde-chiaro) 3px 6px); }
+.traccia-budget .segno-budget { position: absolute; top: -3px; bottom: -3px; width: 2px; margin-left: -1px; background: var(--testo); border-radius: 1px; }
+.piede-cat { display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; font-size: 12px; margin-top: 6px; }
+.piede-cat .sfavorevole { color: var(--arancio); font-weight: 600; display: inline-flex; align-items: center; gap: 4px; }
+.piede-cat .sfavorevole svg { width: 14px; height: 14px; }

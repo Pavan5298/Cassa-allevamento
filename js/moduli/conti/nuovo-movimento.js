@@ -302,6 +302,7 @@ export async function mostra(el, parametri = {}) {
       cache.scrivi('riepilogo', risultato.riepilogo);
       cache.elimina('movimenti');
       cache.elimina('grafici');
+      cache.elimina('ciclo');
       toast(modifica ? 'Movimento aggiornato' : `${s.direzione} di ${euro(importo, { decimali: importo % 1 !== 0 })} salvata`);
       chiudi(ritorno);
     } catch (e) {
@@ -321,6 +322,7 @@ export async function mostra(el, parametri = {}) {
       cache.scrivi('riepilogo', r.riepilogo);
       cache.elimina('movimenti');
       cache.elimina('grafici');
+      cache.elimina('ciclo');
       toast('Movimento eliminato');
       chiudi(ritorno);
     } catch (e) {

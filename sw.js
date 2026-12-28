@@ -4,7 +4,7 @@
 // IMPORTANTE: a ogni modifica dei file dell'app aumentare VERSIONE,
 // altrimenti i telefoni continuano a usare la copia vecchia.
 
-const VERSIONE = 'cassa-v7';
+const VERSIONE = 'cassa-v8';
 
 const FILE = [
   './',
@@ -27,11 +27,11 @@ const FILE = [
   './js/moduli/conti/modulo.js',
   './js/moduli/conti/home.js',
   './js/moduli/conti/nuovo-movimento.js',
-  './js/moduli/conti/in-arrivo.js',
   './js/moduli/conti/importa.js',
   './js/moduli/conti/csv-banca.js',
   './js/moduli/conti/movimenti.js',
   './js/moduli/conti/grafici.js',
+  './js/moduli/conti/ciclo.js',
   './js/moduli/impostazioni/modulo.js',
   './js/moduli/impostazioni/impostazioni.js',
 ];

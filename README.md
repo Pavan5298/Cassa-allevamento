@@ -7,7 +7,7 @@ App per iPhone (PWA) che registra entrate e uscite dell'allevamento e mostra cas
 - **App:** questa cartella, pubblicata gratis su GitHub Pages all'indirizzo **https://cassa.pavanallevamenti.com** e installata sull'iPhone.
 - **Costo:** 0 €.
 
-Stato: **Fase 2** — Home, Nuovo movimento, import dell'estratto conto (CSV), **Movimenti** (lista, modifica, eliminazione), **foto fattura su Drive**, **Grafici**, **previsioni una tantum**, avviso entrate mancanti.
+Stato: **Fase 3** — **Ciclo** (budget contro reale, € a capo, cassa prevista fino al vuoto), Home, Nuovo movimento, import dell'estratto conto (CSV), **Movimenti** (lista, modifica, eliminazione), **foto fattura su Drive**, **Grafici**, **previsioni una tantum**, avviso entrate mancanti.
 
 ---
 
@@ -34,6 +34,7 @@ Stato: **Fase 2** — Home, Nuovo movimento, import dell'estratto conto (CSV), *
    - `Movimenti` ← [`apps-script/Movimenti.gs`](apps-script/Movimenti.gs)
    - `Fatture` ← [`apps-script/Fatture.gs`](apps-script/Fatture.gs)
    - `Grafici` ← [`apps-script/Grafici.gs`](apps-script/Grafici.gs)
+   - `Ciclo` ← [`apps-script/Ciclo.gs`](apps-script/Ciclo.gs)
    - `Diagnosi` ← [`apps-script/Diagnosi.gs`](apps-script/Diagnosi.gs) (serve solo in caso di problemi col token)
 5. Icona **ingranaggio** (Impostazioni progetto) a sinistra:
    - spunta **"Mostra il file manifest appsscript.json nell'editor"**;
@@ -196,6 +197,14 @@ Ricaricare lo stesso file, o un periodo che si sovrappone, non crea doppioni.
 - **Previsto** di un mese = budget mensile delle categorie (nel vuoto: budget nel vuoto + costo fine ciclo diviso sui mesi di vuoto) + le **previsioni una tantum** di quel mese (Impostazioni → Previsioni una tantum).
 - **Avviso entrate mancanti**: dopo il giorno indicato (Impostazioni → Cassa e margine, predefinito 10), la Home avvisa se un'entrata con budget mensile (es. Soccida) non è ancora registrata nel mese.
 
+## Schermata Ciclo
+
+- **Avanzamento**: mese di produzione o di vuoto, giorni a fine produzione.
+- **€ a capo**: entrate, uscite e margine divisi per i capi del ciclo: finora, a fine ciclo (proiezione) e da budget.
+- **Cassa prevista**: dal conto di oggi somma, mese per mese, il previsto fino alla fine del vuoto (budget categorie, costo fine ciclo, previsioni una tantum). La linea tratteggiata è la parte nei fondi. Il riquadro verde/arancio dice se i fondi a inizio vuoto coprono le uscite nette del vuoto. Investimenti e prelievi futuri non sono previsti.
+- **Budget contro reale** per categoria, dall'inizio del ciclo a oggi (compreso il budget intero del mese in corso): la tacca nera è il budget, la parte a righe è lo sforamento.
+- **Proiezione di fine ciclo** (uguale in Grafici e Ciclo): reale dei mesi chiusi; per il mese in corso, categoria per categoria, il maggiore tra reale e budget; budget per i mesi futuri.
+
 ## Aggiornare lo script dopo una modifica
 
 1. Nell'editor Apps Script reincolla **tutti** i file della cartella `apps-script/` (crea quelli nuovi con **+ → Script**).
@@ -220,9 +229,9 @@ icons/                             icone (iPhone usa apple-touch-icon.png)
 css/                               base.css (colori, font) e componenti.css
 js/app.js                          avvio: registra i moduli
 js/core/                           parti comuni: api, router, cache, formato, ui, icone
-js/moduli/conti/                   Home, Nuovo/Modifica movimento, Movimenti, Grafici, Importa estratto conto (csv-banca.js); fase 3: Ciclo
+js/moduli/conti/                   Home, Nuovo/Modifica movimento, Movimenti, Grafici, Ciclo, Importa estratto conto (csv-banca.js)
 js/moduli/impostazioni/            Impostazioni
-apps-script/                       script Google: Main (ingresso + token), Setup (fogli), Util, Conti, Impostazioni, Importa, Movimenti, Fatture, Grafici, Diagnosi
+apps-script/                       script Google: Main (ingresso + token), Setup (fogli), Util, Conti, Impostazioni, Importa, Movimenti, Fatture, Grafici, Ciclo, Diagnosi
 ```
 
 **Aggiungere un modulo** (es. calendario lavori):

@@ -178,7 +178,7 @@ export function movimento(m, { tocco = false, senzaData = false } = {}) {
   if (m.fonte === 'Contanti') parti.push('contanti');
   if (m.linkFattura) parti.push('fattura');
   return html`
-    <li class="mov${tocco ? ' toccabile' : ''}" ${tocco ? grezzo(`data-id="${m.id}" role="button" tabindex="0"`) : ''}>
+    <li class="mov${tocco ? ' toccabile' : ''}" ${tocco ? html`data-id="${m.id}" role="button" tabindex="0"` : ''}>
       <span class="ico ${entrata ? 'entrata' : 'uscita'}">${icona(ico)}</span>
       <span class="testo">
         <span class="titolo">${titolo}</span>

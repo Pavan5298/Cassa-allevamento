@@ -92,9 +92,6 @@ function calcolaGrafici_(d) {
       tot.realeFinora.e += reale.entrate; tot.realeFinora.u += reale.uscite;
       tot.previstoFinora.e += prev.entrate; tot.previstoFinora.u += prev.uscite;
     }
-    // proiezione: mesi chiusi col reale, mese in corso e futuri col previsto
-    if (m.mese < meseOggi) { tot.proiezione.e += reale.entrate; tot.proiezione.u += reale.uscite; }
-    else { tot.proiezione.e += prev.entrate; tot.proiezione.u += prev.uscite; }
 
     return { mese: m.mese, fase: m.fase, numero: m.numero, corrente: m.mese === meseOggi, previsto: prev, reale: reale };
   });
@@ -108,6 +105,11 @@ function calcolaGrafici_(d) {
       return { nome: k, importo: cent_(perCat[k]), pct: entrate > 0 ? Math.round(perCat[k] / entrate * 1000) / 10 : null };
     }).sort(function (a, b) { return b.importo - a.importo; });
   };
+  // proiezione per categoria (come nella schermata Ciclo): nel mese in corso conta il maggiore tra reale e budget
+  tot.proiezione = { e: 0, u: 0 };
+  categorieCiclo_(d).righe.forEach(function (r) {
+    if (r.direzione === 'Entrata') tot.proiezione.e += r.proiezione; else tot.proiezione.u += r.proiezione;
+  });
   var entrateMese = (reali[meseOggi] || { Entrata: 0 }).Entrata;
   var capi = ciclo.capi || 0;
   var proiezione = margine(tot.proiezione);

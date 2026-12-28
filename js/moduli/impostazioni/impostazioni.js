@@ -8,7 +8,7 @@ import { chiudi } from '../../core/router.js';
 import { leggiImporto, euro } from '../../core/formato.js';
 
 const COLORI = ['#2E6B4E', '#3E7CB1', '#A65410', '#7A5BA6', '#B8913A', '#5B665F'];
-const VERSIONE_APP = 'Fase 2';
+const VERSIONE_APP = 'Fase 3';
 
 // numero → testo per i campi ("1800", "12,5")
 const testoNum = (n) => (n === null || n === undefined || n === '' ? '' : String(n).replace('.', ','));
@@ -300,6 +300,7 @@ export async function mostra(el, parametri) {
       sporco = false;
       toast(r.movimentiAggiornati ? `Salvato · ${r.movimentiAggiornati} movimenti aggiornati` : 'Impostazioni salvate');
       // aggiorna la Home in background
+      ['movimenti', 'grafici', 'ciclo'].forEach(cache.elimina);
       chiama('conti.riepilogo').then((d) => cache.scrivi('riepilogo', d)).catch(() => {});
     } catch (e) {
       toast(e.message, 'errore');
