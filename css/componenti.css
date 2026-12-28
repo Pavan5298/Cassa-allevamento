@@ -291,3 +291,55 @@ select.campo:disabled { opacity: .5; }
 .segnaposto { text-align: center; padding: 48px 24px; color: var(--testo-2); }
 .segnaposto svg { width: 40px; height: 40px; color: var(--verde-chiaro); margin-bottom: 12px; }
 .segnaposto h2 { color: var(--testo); margin-bottom: 6px; }
+
+/* ---------- Movimenti ---------- */
+.mov.toccabile { cursor: pointer; margin: 0 -8px; padding-left: 8px; padding-right: 8px; border-radius: 12px; }
+.mov.toccabile:active { background: var(--sfondo); }
+.selettore-mese { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 12px; }
+.selettore-mese .nome-mese { font-family: var(--font-titoli); font-size: 18px; font-weight: 600; }
+.selettore-mese .btn-icona[disabled] { opacity: .35; }
+.filtri { display: flex; flex-direction: column; gap: 10px; margin-bottom: 12px; }
+.chips.scorrevoli { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin: 0 -16px; padding: 0 16px; }
+.chips.scorrevoli::-webkit-scrollbar { display: none; }
+.chips.scorrevoli .chip { flex: none; }
+.elenco-giorni { padding-top: 6px; padding-bottom: 6px; }
+.data-giorno { font-family: var(--font-testo, inherit); font-size: 12px; font-weight: 600; color: var(--testo-2); text-transform: uppercase; letter-spacing: .04em; margin: 12px 0 0; }
+.data-giorno + .lista { border-top: 1px solid var(--bordo); }
+
+/* ---------- Fattura ---------- */
+.fattura-anteprima { display: flex; gap: 12px; align-items: center; }
+.fattura-anteprima img { width: 72px; height: 96px; object-fit: cover; border-radius: 10px; box-shadow: inset 0 0 0 1px var(--bordo); background: var(--sfondo); }
+a.chip { text-decoration: none; color: inherit; }
+.chip svg, .btn-testo svg { width: 18px; height: 18px; vertical-align: -4px; }
+
+/* ---------- Grafici ---------- */
+.margine-ciclo { display: grid; grid-template-columns: 1.2fr 1fr; gap: 12px; margin-bottom: 8px; }
+.margine-ciclo .etichetta { font-size: 12px; color: var(--testo-2); font-weight: 500; }
+.margine-ciclo .grande { font-family: var(--font-titoli); font-size: 28px; font-weight: 600; line-height: 1.15; margin: 2px 0; }
+.margine-ciclo .medio { font-family: var(--font-titoli); font-size: 20px; font-weight: 600; line-height: 1.2; margin: 6px 0 2px; }
+.legenda { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 12px; color: var(--testo-2); margin-bottom: 8px; }
+.legenda span { display: inline-flex; align-items: center; gap: 6px; }
+.legenda i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; }
+.legenda i.tratteggio { width: 14px; height: 0; border-radius: 0; border-top: 1.5px dashed var(--testo); }
+.scorri-grafico { overflow-x: auto; margin: 0 -16px; padding: 0 16px; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+.scorri-grafico::-webkit-scrollbar { display: none; }
+.scorri-grafico svg { display: block; }
+.dettaglio-mese { background: var(--sfondo); border-radius: 12px; padding: 10px 12px; margin-top: 10px; }
+.titolo-dettaglio { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 4px; }
+.riga-dettaglio { display: grid; grid-template-columns: 1fr auto auto; gap: 12px; align-items: center; font-size: 14px; padding: 3px 0; }
+.riga-dettaglio .voce { display: inline-flex; align-items: center; gap: 8px; min-width: 0; }
+.riga-dettaglio .pallino { width: 8px; height: 8px; border-radius: 50%; flex: none; }
+.riga-dettaglio.totale { border-top: 1px solid var(--bordo); margin-top: 4px; padding-top: 6px; font-weight: 600; }
+.riga-dettaglio.finora { grid-template-columns: 1fr auto; font-size: 13px; color: var(--testo-2); border-top: 1px solid var(--bordo); padding-top: 8px; }
+.tabella-mesi { margin-top: 12px; }
+.tabella-mesi summary { font-size: 13px; font-weight: 600; color: var(--verde); min-height: 44px; display: flex; align-items: center; cursor: pointer; }
+.tabella-mesi table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.tabella-mesi th { text-align: right; font-weight: 600; color: var(--testo-2); padding: 4px 0; }
+.tabella-mesi th:first-child, .tabella-mesi td:first-child { text-align: left; }
+.tabella-mesi td { text-align: right; padding: 5px 0; border-top: 1px solid var(--bordo); }
+.tabella-mesi tr.previsto td { color: var(--testo-3); }
+.barre-cat { list-style: none; margin: 0; padding: 0; }
+.barre-cat li + li { margin-top: 10px; }
+.barre-cat .intestazione { display: flex; justify-content: space-between; gap: 8px; font-size: 14px; margin-bottom: 4px; }
+.barre-cat .traccia { height: 8px; }
+.barre-cat .traccia span { display: block; height: 100%; background: var(--arancio-barra); border-radius: 0 4px 4px 0; }

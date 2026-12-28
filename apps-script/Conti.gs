@@ -46,6 +46,7 @@ function contiAggiungiMovimento_(p) {
     // Idempotenza: se l'app rimanda lo stesso movimento (rete ballerina), non si duplica.
     var esistente = leggiTabella_('Movimenti').filter(function (m) { return m.id === mov.id; })[0];
     if (!esistente) {
+      if (p.foto) mov.linkFattura = salvaFattura_(p.foto, mov);
       mov.ciclo = cicloPerData_(cicli, mov.data) || leggiImpostazioni_().CicloAttivo || '';
       mov.creatoIl = adessoIso_();
       aggiungiRiga_('Movimenti', mov);
@@ -249,6 +250,20 @@ function calcolaRiepilogo_(d) {
   if (marginePct !== null && marginePct < soglia) {
     avvisi.push({ tipo: 'margine', testo: 'Margine del mese al ' + marginePct.toLocaleString('it-IT') + '%, sotto la soglia del ' + soglia + '%' });
   }
+  // Entrate a budget (es. soccida) non ancora registrate dopo il giorno indicato
+  var giornoAvviso = imp.GiornoAvvisoEntrate || 0;
+  if (giornoAvviso > 0 && Number(oggi.slice(8, 10)) > giornoAvviso && statoCiclo &&
+      (statoCiclo.fase === 'produzione' || statoCiclo.fase === 'vuoto')) {
+    d.categorie.forEach(function (c) {
+      var budget = statoCiclo.fase === 'vuoto' ? c.budgetVuoto : c.budgetMensile;
+      if (c.direzione !== 'Entrata' || !(budget > 0)) return;
+      var presente = movMese.some(function (m) { return m.direzione === 'Entrata' && m.categoria === c.nome; });
+      if (!presente) {
+        avvisi.push({ tipo: 'entrata', testo: c.nome + ' di ' + NOMI_MESI[Number(mese.slice(5, 7)) - 1] +
+          ' non ancora registrata (a budget ' + euroTesto_(budget) + ')' });
+      }
+    });
+  }
   if (cassaLibera < 0) {
     avvisi.push({ tipo: 'cassa', testo: 'La cassa non copre i fondi: mancano ' + Math.round(-cassaLibera) + ' €' });
   }
@@ -287,6 +302,13 @@ function calcolaRiepilogo_(d) {
     }
   };
 }
+
+/** 6500 → "6.500 €" (Intl in italiano non raggruppa le migliaia sotto 10.000) */
+function euroTesto_(n) {
+  return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, '.') + ' €';
+}
+
+var NOMI_MESI = ['gennaio', 'febbraio', 'marzo', 'aprile', 'maggio', 'giugno', 'luglio', 'agosto', 'settembre', 'ottobre', 'novembre', 'dicembre'];
 
 function movimentoPerApp_(m) {
   return {

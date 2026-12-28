@@ -8,7 +8,7 @@ import { chiudi } from '../../core/router.js';
 import { leggiImporto, euro } from '../../core/formato.js';
 
 const COLORI = ['#2E6B4E', '#3E7CB1', '#A65410', '#7A5BA6', '#B8913A', '#5B665F'];
-const VERSIONE_APP = 'Fase 1';
+const VERSIONE_APP = 'Fase 2';
 
 // numero → testo per i campi ("1800", "12,5")
 const testoNum = (n) => (n === null || n === undefined || n === '' ? '' : String(n).replace('.', ','));
@@ -78,7 +78,9 @@ export async function mostra(el, parametri) {
         ${campo('Soglia margine mensile (%)', 'data-imp="sogliaMarginePct"', testoNum(i.sogliaMarginePct), 'inputmode="decimal"')}
         <p class="aiuto">Sotto questa percentuale di margine la Home mostra un avviso.</p>
         ${campo('Parole chiave dei prelievi (import estratto conto)', 'data-imp="paroleChiavePrelievo"', i.paroleChiavePrelievo, 'placeholder="es. plurifonds, fondo pensione"')}
-        <p class="aiuto">Le uscite che contengono una di queste parole vengono proposte come Prelievo.</p>`)}
+        <p class="aiuto">Le uscite che contengono una di queste parole vengono proposte come Prelievo.</p>
+        ${campo('Avviso entrate mancanti dopo il giorno', 'data-imp="giornoAvvisoEntrate"', testoNum(i.giornoAvvisoEntrate), 'inputmode="numeric"')}
+        <p class="aiuto">Passato questo giorno del mese, la Home avvisa se un'entrata a budget (es. la soccida) non è ancora registrata. 0 = nessun avviso.</p>`)}
 
       ${c ? sezione('ciclo', 'Ciclo attivo', c.nome, html`
         ${campo('Nome', 'data-ciclo="nome"', c.nome)}
@@ -118,6 +120,8 @@ export async function mostra(el, parametri) {
         <p class="aiuto">Ogni mese il fondo accantona da solo la rata, fino all'obiettivo. Un fondo in pausa conta zero e i suoi soldi tornano liberi. Cambiare rata o mese di inizio ricalcola anche i mesi passati.</p>
         <div style="margin-top:12px"><button type="button" class="btn btn-secondario" data-azione="aggiungi-fondo">${icona('piu')} Aggiungi fondo</button></div>`)}
 
+      ${vistaPrevisioni()}
+
       ${sezione('uscite', 'Categorie di uscita', `${uscite.length} · budget ${euro(totBudgetU)}/mese`, vistaCategorie(uscite, 'Uscita'))}
       ${sezione('entrate', 'Categorie di entrata', `${entrate.length} · budget ${euro(totBudgetE)}/mese`, vistaCategorie(entrate, 'Entrata'))}
 
@@ -126,6 +130,41 @@ export async function mostra(el, parametri) {
           ${icona('ok')}<span>${salvataggio ? 'Salvataggio…' : 'Salva impostazioni'}</span>
         </button>
       </div>`;
+  }
+
+  function vistaPrevisioni() {
+    const lista = dati.previsioni || [];
+    const totE = lista.filter((p) => p.direzione === 'Entrata').reduce((s, p) => s + (leggiImporto(p.importo) || 0), 0);
+    const totU = lista.filter((p) => p.direzione === 'Uscita').reduce((s, p) => s + (leggiImporto(p.importo) || 0), 0);
+    return sezione('previsioni', 'Previsioni una tantum', lista.length ? [totE ? `+${euro(totE)}` : '', totU ? `−${euro(totU)}` : ''].filter(Boolean).join(' · ') || `${lista.length}` : 'nessuna', html`
+      <p class="aiuto" style="margin-top:0">Entrate e uscite che non arrivano ogni mese (pollina, contributi, assicurazione annuale…). Si sommano al budget del mese indicato nei Grafici.</p>
+      ${lista.map((p, n) => {
+        const cat = dati.categorie.filter((c) => c.direzione === p.direzione && c.nome);
+        return html`
+        <div class="voce-modificabile">
+          <div class="riga-campi">
+            ${campo('Mese', `data-prev="${n}" data-campo="mese"`, (p.mese || '').slice(0, 7), 'type="month"')}
+            ${campo('Importo (€)', `data-prev="${n}" data-campo="importo"`, testoNum(p.importo), 'inputmode="decimal"')}
+          </div>
+          <div class="riga-campi">
+            <label class="campo-etichettato"><span>Tipo</span>
+              <select class="campo" data-prev="${n}" data-campo="direzione">
+                <option value="Entrata" ${p.direzione === 'Entrata' ? 'selected' : ''}>Entrata</option>
+                <option value="Uscita" ${p.direzione === 'Uscita' ? 'selected' : ''}>Uscita</option>
+              </select></label>
+            <label class="campo-etichettato"><span>Categoria</span>
+              <select class="campo" data-prev="${n}" data-campo="categoria">
+                ${cat.some((c) => c.nome === p.categoria) ? '' : html`<option value="" selected>Scegli…</option>`}
+                ${cat.map((c) => html`<option value="${c.nome}" ${c.nome === p.categoria ? 'selected' : ''}>${c.nome}</option>`)}
+              </select></label>
+          </div>
+          ${campo('Nota', `data-prev="${n}" data-campo="nota"`, p.nota, 'placeholder="es. vendita pollina capannone 2"')}
+          <div class="piede"><span></span>
+            <button type="button" class="btn-testo pericolo" data-azione="elimina-prev" data-prev="${n}">Elimina</button>
+          </div>
+        </div>`;
+      })}
+      <div style="margin-top:12px"><button type="button" class="btn btn-secondario" data-azione="aggiungi-prev">${icona('piu')} Aggiungi previsione</button></div>`);
   }
 
   function vistaCategorie(lista, direzione) {
@@ -222,7 +261,13 @@ export async function mostra(el, parametri) {
           dataSaldoIniziale: i.dataSaldoIniziale,
           sogliaMarginePct: num(i.sogliaMarginePct, 'soglia margine'),
           paroleChiavePrelievo: i.paroleChiavePrelievo ?? '',
+          giornoAvvisoEntrate: num(i.giornoAvvisoEntrate ?? 0, 'giorno avviso entrate'),
         },
+        previsioni: (dati.previsioni || []).map((p, n) => {
+          if (!/^\d{4}-\d{2}/.test(p.mese || '')) throw new Error(`Manca il mese nella previsione ${n + 1}`);
+          if (!p.categoria) throw new Error(`Scegli la categoria nella previsione ${n + 1}`);
+          return { ...p, mese: p.mese.slice(0, 7) + '-01', importo: num(p.importo, `importo della previsione ${n + 1}`) };
+        }),
         ciclo: dati.ciclo ? {
           ...dati.ciclo,
           capi: num(dati.ciclo.capi, 'capi'),
@@ -283,6 +328,8 @@ export async function mostra(el, parametri) {
       const f = dati.fondi[t.dataset.fondo];
       if (t.dataset.campo === 'nome' && f.nomeOriginale === undefined) f.nomeOriginale = f.nome;
       f[t.dataset.campo] = valore;
+    } else if (t.dataset.prev) {
+      dati.previsioni[t.dataset.prev][t.dataset.campo] = valore;
     } else if (t.dataset.cat) {
       const c = dati.categorie[t.dataset.cat];
       if (t.dataset.campo === 'nome' && c.nomeOriginale === undefined) c.nomeOriginale = c.nome;
@@ -292,6 +339,14 @@ export async function mostra(el, parametri) {
   });
   el.addEventListener('change', (ev) => {
     if (ev.target.type === 'checkbox') ev.target.dispatchEvent(new Event('input', { bubbles: true }));
+    // cambiando Entrata/Uscita di una previsione cambia l'elenco delle categorie
+    if (ev.target.dataset.prev && ev.target.dataset.campo === 'direzione') {
+      const p = dati.previsioni[ev.target.dataset.prev];
+      p.direzione = ev.target.value;
+      p.categoria = '';
+      sporco = true;
+      disegna();
+    }
   });
 
   el.addEventListener('click', (ev) => {
@@ -330,6 +385,19 @@ export async function mostra(el, parametri) {
       const f = dati.fondi[b.dataset.fondo];
       if (!confirm(`Eliminare il fondo "${f.nome || 'senza nome'}"? I soldi accantonati tornano nella cassa libera.`)) return;
       dati.fondi.splice(Number(b.dataset.fondo), 1);
+      sporco = true;
+      return disegna();
+    }
+    if (a === 'aggiungi-prev') {
+      const d = new Date();
+      dati.previsioni = dati.previsioni || [];
+      dati.previsioni.push({ mese: `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`, direzione: 'Entrata', categoria: '', importo: '', nota: '' });
+      aperte.add('previsioni');
+      sporco = true;
+      return disegna();
+    }
+    if (a === 'elimina-prev') {
+      dati.previsioni.splice(Number(b.dataset.prev), 1);
       sporco = true;
       return disegna();
     }

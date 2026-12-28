@@ -14,7 +14,9 @@ function elencoAzioni_() {
     azioniSistema_(),
     azioniConti_(),
     azioniImpostazioni_(),
-    azioniImporta_()
+    azioniImporta_(),
+    azioniMovimenti_(),
+    azioniGrafici_()
     // in futuro: azioniCalendario_(), azioniDocumenti_()
   );
 }

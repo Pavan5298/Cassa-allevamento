@@ -3,7 +3,7 @@
 
 import { chiama } from '../../core/api.js';
 import * as cache from '../../core/cache.js';
-import { html, icona, monta } from '../../core/ui.js';
+import { html, grezzo, icona, monta } from '../../core/ui.js';
 import { vai } from '../../core/router.js';
 import { euro, euroAuto, percentuale, nomeMese, meseBreve, dataBreve, quando } from '../../core/formato.js';
 
@@ -35,6 +35,8 @@ export async function mostra(el) {
   };
 
   el.addEventListener('click', (ev) => {
+    const voce = ev.target.closest('[data-id]');
+    if (voce) { vai(`/modifica?id=${encodeURIComponent(voce.dataset.id)}&da=%2Fhome`); return; }
     const b = ev.target.closest('[data-azione]');
     if (!b) return;
     if (b.dataset.azione === 'aggiorna') aggiorna();
@@ -100,7 +102,7 @@ function vista(d, s) {
   return html`
     ${testata(d)}
     ${statoDati(s)}
-    ${d.avvisi.map((a) => html`<div class="avviso">${icona('avviso')}<span>${a.testo}</span></div>`)}
+    ${d.avvisi.map((a) => html`<div class="avviso">${icona('avviso')}<span>${a.testo}</span>${a.tipo === 'entrata' ? html`<button class="btn-testo" data-azione="nuovo">Registra</button>` : ''}</div>`)}
 
     <section class="card-scura" aria-label="Cassa">
       <div class="etichetta">Cassa libera</div>
@@ -138,7 +140,7 @@ function vista(d, s) {
       <div class="card-titolo"><h2>Ultimi movimenti</h2>
         <span class="azioni-card"><button class="link" data-azione="importa">Importa dalla banca</button><button class="link" data-azione="movimenti">Tutti</button></span></div>
       ${d.ultimi.length
-        ? html`<ul class="lista">${d.ultimi.map(movimento)}</ul>`
+        ? html`<ul class="lista">${d.ultimi.map((m) => movimento(m, { tocco: true }))}</ul>`
         : html`<p class="vuoto-lista">Ancora nessun movimento. Usa il + per registrare il primo.</p>`}
     </section>
 
@@ -165,21 +167,22 @@ function fondo(f) {
     </div>`;
 }
 
-export function movimento(m) {
+export function movimento(m, { tocco = false, senzaData = false } = {}) {
   const entrata = m.direzione === 'Entrata';
   const ico = m.tipo === 'Prelievo' ? 'prelievo' : m.tipo === 'Investimento' ? 'investimento' : entrata ? 'entrata' : 'uscita';
   const titolo = m.categoria || m.tipo;
-  const parti = [dataBreve(m.data)];
+  const parti = senzaData ? [] : [dataBreve(m.data)];
   if (m.descrizione) parti.push(m.descrizione);
   if (m.tipo !== 'Ordinaria' && m.categoria) parti.push(m.tipo);
   if (m.fondo) parti.push(`da ${m.fondo}`);
   if (m.fonte === 'Contanti') parti.push('contanti');
+  if (m.linkFattura) parti.push('fattura');
   return html`
-    <li class="mov">
+    <li class="mov${tocco ? ' toccabile' : ''}" ${tocco ? grezzo(`data-id="${m.id}" role="button" tabindex="0"`) : ''}>
       <span class="ico ${entrata ? 'entrata' : 'uscita'}">${icona(ico)}</span>
       <span class="testo">
         <span class="titolo">${titolo}</span>
-        <span class="sottotitolo">${parti.join(' · ')}</span>
+        ${parti.length ? html`<span class="sottotitolo">${parti.join(' · ')}</span>` : ''}
       </span>
       <span class="importo num ${entrata ? 'entrata' : 'uscita'}">${entrata ? '+' : '−'}${euroAuto(m.importo)}</span>
     </li>`;

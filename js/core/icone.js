@@ -20,6 +20,8 @@ export const icone = {
   aggiorna: t('<path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 4v5h-5"/>'),
   nuvola: t('<path d="M3 3l18 18"/><path d="M8.5 8.6A5 5 0 0 0 7 18h10a4 4 0 0 0 1.9-.48M21 15.5A4 4 0 0 0 17.5 10a5.5 5.5 0 0 0-7.3-4.1"/>'),
   occhio: t('<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>'),
+  documento: t('<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/>'),
+  fotocamera: t('<path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13.5" r="3.5"/>'),
   cestino: t('<path d="M4 7h16M10 11v6M14 11v6M5 7l1 13h12l1-13M9 7V4h6v3"/>'),
   salvadanaio: t('<path d="M19 10.5c0-3.6-3.1-6.5-7-6.5S5 6.9 5 10.5c0 2.1 1 3.9 2.6 5.1V19h3v-2h3v2h3v-3.4c.7-.5 1.3-1.2 1.8-1.9H21v-3.2h-2z"/><path d="M10 8h4"/>'),
   importa: t('<path d="M12 3v12M7 10l5 5 5-5"/><path d="M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/>'),

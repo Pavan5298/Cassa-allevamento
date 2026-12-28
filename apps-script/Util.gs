@@ -50,6 +50,7 @@ function numero_(v) {
   if (v === null || v === undefined || v === '') return NaN;
   var s = String(v).trim().replace(/\s|€/g, '');
   if (s.indexOf(',') >= 0) s = s.replace(/\./g, '').replace(',', '.');
+  else if (/^-?\d{1,3}(\.\d{3})+$/.test(s)) s = s.replace(/\./g, ''); // "3.000" = tremila
   return Number(s);
 }
 
@@ -134,6 +135,19 @@ function aggiungiRighe_(nome, oggetti) {
   var da = sh.getLastRow() + 1;
   sh.getRange(da, 1, valori.length, intest.length).setValues(valori);
   formattaDate_(nome, da, valori.length);
+}
+
+/** Sovrascrive una riga esistente (numero di riga del foglio, come _riga di leggiTabella_). */
+function aggiornaRiga_(nome, riga, obj) {
+  var sh = foglio_(nome);
+  var intest = intestazioni_(sh);
+  sh.getRange(riga, 1, 1, intest.length).setValues([rigaDaOggetto_(nome, obj, intest)]);
+  formattaDate_(nome, riga, 1);
+}
+
+/** Elimina una riga del foglio. */
+function eliminaRiga_(nome, riga) {
+  foglio_(nome).deleteRow(riga);
 }
 
 /** Impronta SHA-1 in esadecimale di un testo. */

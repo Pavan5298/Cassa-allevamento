@@ -22,10 +22,12 @@ function impostazioniLeggi_() {
       saldoIniziale: imp.SaldoIniziale,
       dataSaldoIniziale: imp.DataSaldoIniziale,
       sogliaMarginePct: imp.SogliaMarginePct,
-      paroleChiavePrelievo: imp.ParoleChiavePrelievo || ''
+      paroleChiavePrelievo: imp.ParoleChiavePrelievo || '',
+      giornoAvvisoEntrate: imp.GiornoAvvisoEntrate
     },
     ciclo: ciclo && pulisci_(ciclo),
     fondi: leggiTabella_('Fondi').map(pulisci_),
+    previsioni: leggiTabella_('Previsioni').map(pulisci_),
     categorie: leggiTabella_('Categorie').map(pulisci_)
   };
 }
@@ -51,6 +53,11 @@ function impostazioniSalva_(p) {
       if (!data) errore_('Data del saldo iniziale non valida');
       var nuove = { SaldoIniziale: cent_(saldo), SogliaMarginePct: soglia, DataSaldoIniziale: data };
       if (i.paroleChiavePrelievo !== undefined) nuove.ParoleChiavePrelievo = String(i.paroleChiavePrelievo).trim();
+      if (i.giornoAvvisoEntrate !== undefined) {
+        var g = Math.round(numero_(i.giornoAvvisoEntrate));
+        if (isNaN(g) || g < 0 || g > 28) errore_('Giorno avviso entrate non valido (0–28, 0 = nessun avviso)');
+        nuove.GiornoAvvisoEntrate = g;
+      }
       salvaImpostazioni_(nuove);
     }
 
@@ -142,9 +149,44 @@ function impostazioniSalva_(p) {
       categorie.forEach(function (c) {
         if (c.nomeOriginale && c.nomeOriginale !== c.nome) {
           rinomine += rinominaCategoria_(c.nomeOriginale, c.nome, c.direzione);
+          if (!p.previsioni) {
+            leggiTabella_('Previsioni').forEach(function (x) {
+              if (x.categoria === c.nomeOriginale && x.direzione === c.direzione) { x.categoria = c.nome; aggiornaRiga_('Previsioni', x._riga, x); }
+            });
+          }
         }
       });
       scriviTabella_('Categorie', categorie);
+    }
+
+    // --- Previsioni una tantum
+    if (p.previsioni) {
+      var categorieValide = leggiTabella_('Categorie');
+      // se nello stesso salvataggio una categoria è stata rinominata, le previsioni seguono il nuovo nome
+      var nuovoNome = {};
+      (p.categorie || []).forEach(function (c) {
+        if (c.nomeOriginale && c.nomeOriginale !== c.nome) nuovoNome[c.direzione + '|' + c.nomeOriginale] = String(c.nome).trim();
+      });
+      var previsioni = p.previsioni.map(function (x, n) {
+        var cat = String(x.categoria || '').trim();
+        var y = {
+          mese: dataIso_(String(x.mese || '').length === 7 ? x.mese + '-01' : x.mese),
+          direzione: String(x.direzione || ''),
+          categoria: nuovoNome[x.direzione + '|' + cat] || cat,
+          importo: cent_(numero_(x.importo)),
+          nota: String(x.nota || '').trim().slice(0, 200)
+        };
+        var nomeRiga = 'previsione ' + (n + 1) + (y.nota ? ' (' + y.nota + ')' : '');
+        if (!y.mese) errore_('Mese non valido nella ' + nomeRiga);
+        y.mese = y.mese.slice(0, 8) + '01';
+        if (DIREZIONI.indexOf(y.direzione) < 0) errore_('Direzione non valida nella ' + nomeRiga);
+        if (!(y.importo > 0)) errore_('Importo non valido nella ' + nomeRiga);
+        if (!categorieValide.some(function (c) { return c.nome === y.categoria && c.direzione === y.direzione; })) {
+          errore_('Categoria non valida nella ' + nomeRiga);
+        }
+        return y;
+      }).sort(function (a, b) { return a.mese < b.mese ? -1 : a.mese > b.mese ? 1 : 0; });
+      scriviTabella_('Previsioni', previsioni);
     }
 
     return { salvato: true, movimentiAggiornati: rinomine, impostazioni: impostazioniLeggi_() };

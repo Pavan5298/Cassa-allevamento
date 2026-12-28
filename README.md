@@ -7,7 +7,7 @@ App per iPhone (PWA) che registra entrate e uscite dell'allevamento e mostra cas
 - **App:** questa cartella, pubblicata gratis su GitHub Pages all'indirizzo **https://cassa.pavanallevamenti.com** e installata sull'iPhone.
 - **Costo:** 0 €.
 
-Stato: **Fase 1** — Home, Nuovo movimento, Impostazioni, installazione su iPhone, **import dell'estratto conto (CSV)**.
+Stato: **Fase 2** — Home, Nuovo movimento, import dell'estratto conto (CSV), **Movimenti** (lista, modifica, eliminazione), **foto fattura su Drive**, **Grafici**, **previsioni una tantum**, avviso entrate mancanti.
 
 ---
 
@@ -31,6 +31,9 @@ Stato: **Fase 1** — Home, Nuovo movimento, Impostazioni, installazione su iPho
    - `Conti` ← [`apps-script/Conti.gs`](apps-script/Conti.gs)
    - `Impostazioni` ← [`apps-script/Impostazioni.gs`](apps-script/Impostazioni.gs)
    - `Importa` ← [`apps-script/Importa.gs`](apps-script/Importa.gs)
+   - `Movimenti` ← [`apps-script/Movimenti.gs`](apps-script/Movimenti.gs)
+   - `Fatture` ← [`apps-script/Fatture.gs`](apps-script/Fatture.gs)
+   - `Grafici` ← [`apps-script/Grafici.gs`](apps-script/Grafici.gs)
    - `Diagnosi` ← [`apps-script/Diagnosi.gs`](apps-script/Diagnosi.gs) (serve solo in caso di problemi col token)
 5. Icona **ingranaggio** (Impostazioni progetto) a sinistra:
    - spunta **"Mostra il file manifest appsscript.json nell'editor"**;
@@ -185,12 +188,21 @@ Ricaricare lo stesso file, o un periodo che si sovrappone, non crea doppioni.
 
 **Movimenti che non vuoi registrare** (es. quelli del ciclo precedente): non importarli e imposta come saldo iniziale il saldo della banca del giorno prima del primo movimento che registri.
 
+## Movimenti, fatture, grafici
+
+- **Movimenti**: un mese alla volta (frecce), filtri per tipo e categoria. Tocca un movimento per modificarlo o eliminarlo. Anche i movimenti in Home si toccano.
+- **Foto fattura**: in Nuovo/Modifica movimento → *Foto fattura*. La foto viene ridotta sul telefono (circa 300 KB) e salvata su Google Drive nella cartella *Fatture Cassa allevamento*, divisa per mese. La cartella si crea da sola al primo caricamento. Eliminando un movimento la foto resta su Drive.
+- **Grafici**: margine del ciclo (proiezione e budget, € a capo), entrate e uscite mese per mese (pieno = reale, chiaro = previsto, tratteggio = previsto nei mesi passati, fondo grigio = vuoto), dove vanno i soldi per categoria. Tocca un mese per il dettaglio.
+- **Previsto** di un mese = budget mensile delle categorie (nel vuoto: budget nel vuoto + costo fine ciclo diviso sui mesi di vuoto) + le **previsioni una tantum** di quel mese (Impostazioni → Previsioni una tantum).
+- **Avviso entrate mancanti**: dopo il giorno indicato (Impostazioni → Cassa e margine, predefinito 10), la Home avvisa se un'entrata con budget mensile (es. Soccida) non è ancora registrata nel mese.
+
 ## Aggiornare lo script dopo una modifica
 
 1. Nell'editor Apps Script reincolla **tutti** i file della cartella `apps-script/` (crea quelli nuovi con **+ → Script**).
 2. Salva.
 3. **Esegui il deployment → Gestisci deployment → matita → Versione: Nuova versione → Esegui il deployment.** L'URL resta lo stesso.
-4. Non serve rieseguire `setup`: al primo accesso lo script aggiunge da solo colonne e impostazioni nuove.
+4. Non serve rieseguire `setup`: al primo accesso lo script aggiunge da solo fogli, colonne e impostazioni nuove.
+   **Eccezione:** se una modifica usa un servizio Google nuovo (es. Drive per le fatture), esegui una volta `setup` dall'editor per dare il permesso, poi fai il deployment.
 
 ## Regole di metodo (fuori dall'app)
 
@@ -208,9 +220,9 @@ icons/                             icone (iPhone usa apple-touch-icon.png)
 css/                               base.css (colori, font) e componenti.css
 js/app.js                          avvio: registra i moduli
 js/core/                           parti comuni: api, router, cache, formato, ui, icone
-js/moduli/conti/                   Home, Nuovo movimento, Importa estratto conto (csv-banca.js legge il file); fase 2: Movimenti, Grafici; fase 3: Ciclo
+js/moduli/conti/                   Home, Nuovo/Modifica movimento, Movimenti, Grafici, Importa estratto conto (csv-banca.js); fase 3: Ciclo
 js/moduli/impostazioni/            Impostazioni
-apps-script/                       script Google: Main (ingresso + token), Setup (fogli), Util, Conti, Impostazioni, Importa, Diagnosi
+apps-script/                       script Google: Main (ingresso + token), Setup (fogli), Util, Conti, Impostazioni, Importa, Movimenti, Fatture, Grafici, Diagnosi
 ```
 
 **Aggiungere un modulo** (es. calendario lavori):

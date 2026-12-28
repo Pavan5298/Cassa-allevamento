@@ -26,3 +26,7 @@ export function svuota() {
     .filter((k) => k.startsWith(PREFISSO))
     .forEach((k) => localStorage.removeItem(k));
 }
+
+export function elimina(chiave) {
+  try { localStorage.removeItem(PREFISSO + chiave); } catch { /* niente */ }
+}

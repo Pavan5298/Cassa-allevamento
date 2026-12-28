@@ -11,7 +11,7 @@
 
 // Aumentare questo numero quando cambia lo SCHEMA: al primo accesso
 // successivo lo script ricontrolla fogli e colonne da solo.
-var VERSIONE_STRUTTURA = '2';
+var VERSIONE_STRUTTURA = '3';
 
 var TIPI_MOVIMENTO = ['Ordinaria', 'Investimento', 'Prelievo'];
 var DIREZIONI = ['Entrata', 'Uscita'];
@@ -65,6 +65,14 @@ var SCHEMA = {
     { titolo: 'Valore', chiave: 'valore', tipo: 'grezzo' },
     { titolo: 'Descrizione', chiave: 'descrizione', tipo: 'testo' }
   ],
+  // Entrate e uscite previste una tantum (pollina, contributi, assicurazione annuale…)
+  Previsioni: [
+    { titolo: 'Mese', chiave: 'mese', tipo: 'data' },
+    { titolo: 'Direzione', chiave: 'direzione', tipo: 'testo' },
+    { titolo: 'Categoria', chiave: 'categoria', tipo: 'testo' },
+    { titolo: 'Importo', chiave: 'importo', tipo: 'numero', formato: EURO },
+    { titolo: 'Nota', chiave: 'nota', tipo: 'testo' }
+  ],
   Utenti: [
     { titolo: 'Nome', chiave: 'nome', tipo: 'testo' },
     { titolo: 'Ruolo', chiave: 'ruolo', tipo: 'testo' },
@@ -103,6 +111,7 @@ var DATI_INIZIALI = {
     { chiave: 'SogliaMarginePct', valore: 35, descrizione: 'Sotto questa % di margine mensile compare un avviso' },
     { chiave: 'CicloAttivo', valore: 'Ciclo 2026-28', descrizione: 'Nome del ciclo mostrato in Home' },
     { chiave: 'CartellaFattureDrive', valore: '', descrizione: 'ID cartella Drive per le foto fatture (fase 2)' },
+    { chiave: 'GiornoAvvisoEntrate', valore: 10, descrizione: 'Dopo questo giorno del mese la Home avvisa se un’entrata a budget (es. soccida) non è ancora registrata' },
     { chiave: 'ParoleChiavePrelievo', valore: 'plurifonds, fondo pensione', descrizione: 'Import estratto conto: parole che indicano un prelievo del titolare' }
   ],
   Utenti: [
@@ -117,7 +126,8 @@ var TIPI_IMPOSTAZIONI = {
   SogliaMarginePct: 'numero',
   CicloAttivo: 'testo',
   CartellaFattureDrive: 'testo',
-  ParoleChiavePrelievo: 'testo'
+  ParoleChiavePrelievo: 'testo',
+  GiornoAvvisoEntrate: 'numero'
 };
 
 /** Da eseguire a mano una volta dall'editor di Apps Script. */
