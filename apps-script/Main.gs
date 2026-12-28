@@ -13,7 +13,8 @@ function elencoAzioni_() {
   return Object.assign({},
     azioniSistema_(),
     azioniConti_(),
-    azioniImpostazioni_()
+    azioniImpostazioni_(),
+    azioniImporta_()
     // in futuro: azioniCalendario_(), azioniDocumenti_()
   );
 }

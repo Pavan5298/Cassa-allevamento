@@ -21,7 +21,8 @@ function impostazioniLeggi_() {
     impostazioni: {
       saldoIniziale: imp.SaldoIniziale,
       dataSaldoIniziale: imp.DataSaldoIniziale,
-      sogliaMarginePct: imp.SogliaMarginePct
+      sogliaMarginePct: imp.SogliaMarginePct,
+      paroleChiavePrelievo: imp.ParoleChiavePrelievo || ''
     },
     ciclo: ciclo && pulisci_(ciclo),
     fondi: leggiTabella_('Fondi').map(pulisci_),
@@ -48,7 +49,9 @@ function impostazioniSalva_(p) {
       if (isNaN(saldo)) errore_('Saldo iniziale non valido');
       if (isNaN(soglia) || soglia < 0 || soglia > 100) errore_('Soglia margine non valida (0–100)');
       if (!data) errore_('Data del saldo iniziale non valida');
-      salvaImpostazioni_({ SaldoIniziale: cent_(saldo), SogliaMarginePct: soglia, DataSaldoIniziale: data });
+      var nuove = { SaldoIniziale: cent_(saldo), SogliaMarginePct: soglia, DataSaldoIniziale: data };
+      if (i.paroleChiavePrelievo !== undefined) nuove.ParoleChiavePrelievo = String(i.paroleChiavePrelievo).trim();
+      salvaImpostazioni_(nuove);
     }
 
     // --- Ciclo attivo

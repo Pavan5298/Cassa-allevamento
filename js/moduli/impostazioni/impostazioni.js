@@ -76,7 +76,9 @@ export async function mostra(el, parametri) {
           ${campo('Alla data', 'data-imp="dataSaldoIniziale"', i.dataSaldoIniziale, 'type="date"')}
         </div>
         ${campo('Soglia margine mensile (%)', 'data-imp="sogliaMarginePct"', testoNum(i.sogliaMarginePct), 'inputmode="decimal"')}
-        <p class="aiuto">Sotto questa percentuale di margine la Home mostra un avviso.</p>`)}
+        <p class="aiuto">Sotto questa percentuale di margine la Home mostra un avviso.</p>
+        ${campo('Parole chiave dei prelievi (import estratto conto)', 'data-imp="paroleChiavePrelievo"', i.paroleChiavePrelievo, 'placeholder="es. plurifonds, fondo pensione"')}
+        <p class="aiuto">Le uscite che contengono una di queste parole vengono proposte come Prelievo.</p>`)}
 
       ${c ? sezione('ciclo', 'Ciclo attivo', c.nome, html`
         ${campo('Nome', 'data-ciclo="nome"', c.nome)}
@@ -219,6 +221,7 @@ export async function mostra(el, parametri) {
           saldoIniziale: num(i.saldoIniziale, 'saldo iniziale'),
           dataSaldoIniziale: i.dataSaldoIniziale,
           sogliaMarginePct: num(i.sogliaMarginePct, 'soglia margine'),
+          paroleChiavePrelievo: i.paroleChiavePrelievo ?? '',
         },
         ciclo: dati.ciclo ? {
           ...dati.ciclo,

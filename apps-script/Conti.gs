@@ -65,7 +65,8 @@ function validaMovimento_(p, categorie, fondi) {
     fondo: String(p.fondo || '').trim(),
     descrizione: String(p.descrizione || '').trim().slice(0, 500),
     fonte: String(p.fonte || 'Manuale'),
-    linkFattura: String(p.linkFattura || '')
+    linkFattura: String(p.linkFattura || ''),
+    rifBanca: String(p.rifBanca || '')
   };
   if (!m.data) errore_('Data non valida');
   if (DIREZIONI.indexOf(m.direzione) < 0) errore_('Direzione non valida');

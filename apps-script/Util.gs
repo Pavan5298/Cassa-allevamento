@@ -125,6 +125,23 @@ function aggiungiRiga_(nome, obj) {
   formattaDate_(nome, sh.getLastRow(), 1);
 }
 
+/** Aggiunge più righe in fondo al foglio con una sola scrittura (molto più veloce di appendRow in serie). */
+function aggiungiRighe_(nome, oggetti) {
+  if (!oggetti.length) return;
+  var sh = foglio_(nome);
+  var intest = intestazioni_(sh);
+  var valori = oggetti.map(function (o) { return rigaDaOggetto_(nome, o, intest); });
+  var da = sh.getLastRow() + 1;
+  sh.getRange(da, 1, valori.length, intest.length).setValues(valori);
+  formattaDate_(nome, da, valori.length);
+}
+
+/** Impronta SHA-1 in esadecimale di un testo. */
+function impronta_(testo) {
+  return Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_1, testo, Utilities.Charset.UTF_8)
+    .map(function (b) { return ('0' + ((b + 256) % 256).toString(16)).slice(-2); }).join('');
+}
+
 /** Riscrive tutte le righe dati del foglio (intestazione esclusa). */
 function scriviTabella_(nome, oggetti) {
   var sh = foglio_(nome);

@@ -40,6 +40,7 @@ export async function mostra(el) {
     if (b.dataset.azione === 'aggiorna') aggiorna();
     if (b.dataset.azione === 'impostazioni') vai('/impostazioni');
     if (b.dataset.azione === 'nuovo') vai('/nuovo');
+    if (b.dataset.azione === 'importa') vai('/importa');
     if (b.dataset.azione === 'movimenti') vai('/movimenti');
   });
 
@@ -134,7 +135,8 @@ function vista(d, s) {
     </section>
 
     <section class="card" aria-label="Ultimi movimenti">
-      <div class="card-titolo"><h2>Ultimi movimenti</h2><button class="link" data-azione="movimenti">Tutti</button></div>
+      <div class="card-titolo"><h2>Ultimi movimenti</h2>
+        <span class="azioni-card"><button class="link" data-azione="importa">Importa dalla banca</button><button class="link" data-azione="movimenti">Tutti</button></span></div>
       ${d.ultimi.length
         ? html`<ul class="lista">${d.ultimi.map(movimento)}</ul>`
         : html`<p class="vuoto-lista">Ancora nessun movimento. Usa il + per registrare il primo.</p>`}

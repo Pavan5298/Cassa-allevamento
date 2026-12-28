@@ -11,7 +11,7 @@
 
 // Aumentare questo numero quando cambia lo SCHEMA: al primo accesso
 // successivo lo script ricontrolla fogli e colonne da solo.
-var VERSIONE_STRUTTURA = '1';
+var VERSIONE_STRUTTURA = '2';
 
 var TIPI_MOVIMENTO = ['Ordinaria', 'Investimento', 'Prelievo'];
 var DIREZIONI = ['Entrata', 'Uscita'];
@@ -33,7 +33,8 @@ var SCHEMA = {
     { titolo: 'Ciclo', chiave: 'ciclo', tipo: 'testo' },
     { titolo: 'Fonte', chiave: 'fonte', tipo: 'testo' },
     { titolo: 'LinkFattura', chiave: 'linkFattura', tipo: 'testo' },
-    { titolo: 'CreatoIl', chiave: 'creatoIl', tipo: 'testo' }
+    { titolo: 'CreatoIl', chiave: 'creatoIl', tipo: 'testo' },
+    { titolo: 'RifBanca', chiave: 'rifBanca', tipo: 'testo' }   // impronta della riga dell'estratto conto: evita doppioni
   ],
   Categorie: [
     { titolo: 'Nome', chiave: 'nome', tipo: 'testo' },
@@ -75,7 +76,7 @@ var DATI_INIZIALI = {
   Categorie: [
     { nome: 'Affitto', direzione: 'Uscita', budgetMensile: 1800, budgetVuoto: 0, paroleChiave: 'affitto, canone' },
     { nome: 'Energia', direzione: 'Uscita', budgetMensile: 700, budgetVuoto: 700, paroleChiave: 'enel, energia, luce, elettric, gas' },
-    { nome: 'Personale', direzione: 'Uscita', budgetMensile: 800, budgetVuoto: 800, paroleChiave: 'stipendio, salario, inps, busta paga' },
+    { nome: 'Personale', direzione: 'Uscita', budgetMensile: 800, budgetVuoto: 800, paroleChiave: 'stipendio, salario, inps, busta paga, competenze' },
     { nome: 'Acqua', direzione: 'Uscita', budgetMensile: 100, budgetVuoto: 100, paroleChiave: 'acqua, acquedotto' },
     { nome: 'Deratizzazione', direzione: 'Uscita', budgetMensile: 100, budgetVuoto: 100, paroleChiave: 'derattizz, deratizz, disinfest' },
     { nome: 'Manutenzione', direzione: 'Uscita', budgetMensile: 105, budgetVuoto: 105, paroleChiave: 'manutenz, ricambi, ferramenta' },
@@ -101,7 +102,8 @@ var DATI_INIZIALI = {
     { chiave: 'DataSaldoIniziale', valore: '2026-12-01', descrizione: 'Data da cui partono i conti' },
     { chiave: 'SogliaMarginePct', valore: 35, descrizione: 'Sotto questa % di margine mensile compare un avviso' },
     { chiave: 'CicloAttivo', valore: 'Ciclo 2026-28', descrizione: 'Nome del ciclo mostrato in Home' },
-    { chiave: 'CartellaFattureDrive', valore: '', descrizione: 'ID cartella Drive per le foto fatture (fase 2)' }
+    { chiave: 'CartellaFattureDrive', valore: '', descrizione: 'ID cartella Drive per le foto fatture (fase 2)' },
+    { chiave: 'ParoleChiavePrelievo', valore: 'plurifonds, fondo pensione', descrizione: 'Import estratto conto: parole che indicano un prelievo del titolare' }
   ],
   Utenti: [
     { nome: 'Titolare', ruolo: 'admin', token: '' }
@@ -114,7 +116,8 @@ var TIPI_IMPOSTAZIONI = {
   DataSaldoIniziale: 'data',
   SogliaMarginePct: 'numero',
   CicloAttivo: 'testo',
-  CartellaFattureDrive: 'testo'
+  CartellaFattureDrive: 'testo',
+  ParoleChiavePrelievo: 'testo'
 };
 
 /** Da eseguire a mano una volta dall'editor di Apps Script. */

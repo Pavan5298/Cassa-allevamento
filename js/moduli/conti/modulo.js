@@ -11,5 +11,6 @@ export default {
     { percorso: '/grafici', carica: inArrivo('Grafici', 'fase 2', 'Entrate e uscite per mese, dove vanno i soldi, margine del ciclo.'), tab: { etichetta: 'Grafici', icona: 'grafico', ordine: 30 } },
     { percorso: '/ciclo', carica: inArrivo('Ciclo', 'fase 3', 'Budget contro reale per categoria, € per capo, proiezione di cassa.'), tab: { etichetta: 'Ciclo', icona: 'ciclo', ordine: 40 } },
     { percorso: '/nuovo', carica: () => import('./nuovo-movimento.js'), intero: true },
+    { percorso: '/importa', carica: () => import('./importa.js'), intero: true },
   ],
 };

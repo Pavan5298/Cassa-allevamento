@@ -7,7 +7,7 @@ App per iPhone (PWA) che registra entrate e uscite dell'allevamento e mostra cas
 - **App:** questa cartella, pubblicata gratis su GitHub Pages all'indirizzo **https://cassa.pavanallevamenti.com** e installata sull'iPhone.
 - **Costo:** 0 €.
 
-Stato: **Fase 1** — Home, Nuovo movimento, Impostazioni, installazione su iPhone.
+Stato: **Fase 1** — Home, Nuovo movimento, Impostazioni, installazione su iPhone, **import dell'estratto conto (CSV)**.
 
 ---
 
@@ -25,11 +25,12 @@ Stato: **Fase 1** — Home, Nuovo movimento, Impostazioni, installazione su iPho
    > Se compare **"Impossibile aprire il file in questo momento"**, il browser ha più account Google aperti e sta usando quello sbagliato. Apri una finestra **in incognito**, entra solo con l'account dell'allevamento e riprova. Per una soluzione definitiva: esci da tutti gli account e rientra **per primo** con quello dell'allevamento.
 2. Rinomina il progetto (in alto a sinistra), ad esempio `API Cassa allevamento`.
 3. Nel file `Codice.gs` che trovi già, cancella tutto e incolla il contenuto di [`apps-script/Main.gs`](apps-script/Main.gs). Poi rinomina il file in `Main` (tre puntini accanto al nome → Rinomina).
-4. Con il **+** accanto a "File" → **Script**, crea altri quattro file e incolla in ciascuno il contenuto corrispondente:
+4. Con il **+** accanto a "File" → **Script**, crea gli altri file e incolla in ciascuno il contenuto corrispondente:
    - `Util` ← [`apps-script/Util.gs`](apps-script/Util.gs)
    - `Setup` ← [`apps-script/Setup.gs`](apps-script/Setup.gs)
    - `Conti` ← [`apps-script/Conti.gs`](apps-script/Conti.gs)
    - `Impostazioni` ← [`apps-script/Impostazioni.gs`](apps-script/Impostazioni.gs)
+   - `Importa` ← [`apps-script/Importa.gs`](apps-script/Importa.gs)
    - `Diagnosi` ← [`apps-script/Diagnosi.gs`](apps-script/Diagnosi.gs) (serve solo in caso di problemi col token)
 5. Icona **ingranaggio** (Impostazioni progetto) a sinistra:
    - spunta **"Mostra il file manifest appsscript.json nell'editor"**;
@@ -167,6 +168,30 @@ Fatto. Per passare URL e token sull'iPhone senza riscriverli, puoi mandarteli in
 
 **Ciclo.** "Mese X di 19" si conta all'indietro dalla fine produzione: con fine a giugno 2028, dicembre 2026 è il mese 1. Dopo la fine produzione la Home mostra "vuoto, mese X di 2".
 
+## Import dell'estratto conto
+
+1. Dall'home banking scarica la **lista movimenti in CSV** del periodo che vuoi registrare.
+2. Nell'app, in Home, card *Ultimi movimenti* → **Importa dalla banca** → **Scegli il file** (su iPhone di solito è in *File → Download*).
+3. Controlla le proposte:
+   - la categoria è scelta con le **parole chiave** di ogni categoria (Impostazioni → Categorie). Le righe con il **bordo arancio** non sono state riconosciute: scegli tu la categoria;
+   - le uscite che contengono una delle **parole chiave dei prelievi** (Impostazioni → Cassa e margine) vengono proposte come Prelievo;
+   - le righe **già importate** sono bloccate. Quelle **forse già inserite a mano** (stesso importo entro 5 giorni) e quelle **precedenti alla data di partenza** sono escluse, ma puoi rimettere la spunta.
+4. In alto l'app confronta la cassa dopo l'import con il **saldo contabile** del file: se coincidono, sei in pari con la banca.
+5. **Importa**. I movimenti vengono salvati con Fonte = Banca.
+
+Ricaricare lo stesso file, o un periodo che si sovrappone, non crea doppioni.
+
+**Per non correggere ogni volta:** quando una riga non viene riconosciuta, aggiungi alla categoria giusta una parola della descrizione della banca (es. il nome del fornitore) in Impostazioni → Categorie → Parole chiave. Le parole chiave stanno solo nel tuo Google Sheet, non nel codice pubblico.
+
+**Movimenti che non vuoi registrare** (es. quelli del ciclo precedente): non importarli e imposta come saldo iniziale il saldo della banca del giorno prima del primo movimento che registri.
+
+## Aggiornare lo script dopo una modifica
+
+1. Nell'editor Apps Script reincolla **tutti** i file della cartella `apps-script/` (crea quelli nuovi con **+ → Script**).
+2. Salva.
+3. **Esegui il deployment → Gestisci deployment → matita → Versione: Nuova versione → Esegui il deployment.** L'URL resta lo stesso.
+4. Non serve rieseguire `setup`: al primo accesso lo script aggiunge da solo colonne e impostazioni nuove.
+
 ## Regole di metodo (fuori dall'app)
 
 - Ogni spesa passa dal conto aziendale; i contanti si registrano subito dal **+** (Pagamento: Contanti).
@@ -183,9 +208,9 @@ icons/                             icone (iPhone usa apple-touch-icon.png)
 css/                               base.css (colori, font) e componenti.css
 js/app.js                          avvio: registra i moduli
 js/core/                           parti comuni: api, router, cache, formato, ui, icone
-js/moduli/conti/                   Home, Nuovo movimento (fase 2: Movimenti, Grafici; fase 3: Ciclo, import CSV)
+js/moduli/conti/                   Home, Nuovo movimento, Importa estratto conto (csv-banca.js legge il file); fase 2: Movimenti, Grafici; fase 3: Ciclo
 js/moduli/impostazioni/            Impostazioni
-apps-script/                       script Google: Main (ingresso + token), Setup (fogli), Util, Conti, Impostazioni, Diagnosi
+apps-script/                       script Google: Main (ingresso + token), Setup (fogli), Util, Conti, Impostazioni, Importa, Diagnosi
 ```
 
 **Aggiungere un modulo** (es. calendario lavori):
